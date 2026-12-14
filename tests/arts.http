@@ -11,12 +11,13 @@
 
 POST {{endpoint}} HTTP/1.1
 content-type: application/json
-# x-api-key: blahblah
+x-api-key: blahblah
 
 { 
-  "name" : "",
-  "genre" : "",
-  "year" :  
+  "name" : "popo",
+  "genre" : "papa",
+  "year" : 2011,
+  "imageUrl" : "https://league17reborn.com/img/animation/normal/742.gif"
   }
 
 ###

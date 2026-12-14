@@ -1,0 +1,45 @@
+@endpoint = http://localhost:3000/api/v1
+
+POST {{endpoint}}/auth/register HTTP/1.1
+content-type: application/json
+
+{
+    "name": "fdflkffl",
+    "email": "una3@elxample.com",
+    "password": "pasadfdfdfsdkf"
+}
+
+###
+
+# @name login
+POST {{endpoint}}/auth/login HTTP/1.1
+content-type: application/json
+
+{
+    "email": "una3@example.com",
+    "password": "pasadfdfdfsdf"
+}
+###
+
+@accessToken = {{login.response.body.token}}
+
+DELETE {{endpoint}}/cars/6b021c6d1dda51cd7fe0a990 HTTP/1.1
+content-type: application/json
+Authorization: Bearer {{accessToken}}
+ 
+###
+ 
+GET {{endpoint}}/auth/me HTTP/1.1
+Authorization: Bearer {{accessToken}}
+
+@cookieValue = {{login.response.headers.Set-Cookie}}
+
+###
+POST {{endpoint}}/auth/refresh HTTP/1.1
+Cookie: {{cookieValue}}
+
+###
+POST {{endpoint}}/auth/logout HTTP/1.1
+Cookie: {{cookieValue}}
+
+

@@ -1,30 +1,38 @@
-import express, {Application, Request, Response} from "express" ;
+import express, { Application, Request, Response } from "express";
 import artRoutes from "./routes/arts";
+import authRoutes from "./routes/auth";
 import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from "./config/swagger";
 import cors from 'cors';
+import cookieParser from 'cookie-parser';
 
 
 const app: Application = express();
 
-app.use(cors());
+app.use(cors({
+    origin: 'http://localhost:4200',
+    credentials: true
+}))
+app.use(cookieParser());
 app.use(express.json());
 app.use('/api/v1/arts', artRoutes);
 app.use(
-  '/api-docs',
-  swaggerUi.serve,
-  swaggerUi.setup(swaggerSpec)
+    '/api-docs',
+    swaggerUi.serve,
+    swaggerUi.setup(swaggerSpec)
 );
 
 
-app.get("/ping", async (_req : Request, res: Response) => {
+app.use('/api/v1/auth', authRoutes);
+
+app.get("/ping", async (_req: Request, res: Response) => {
     res.json({
-    message: "hello chudik"
+        message: "hello chudik"
     });
 });
 
 
-app.use((req, _res, next) => {  
+app.use((req, _res, next) => {
     console.log(`${req.method} ${req.originalUrl}`);
     next();
 });
