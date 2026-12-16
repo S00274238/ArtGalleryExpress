@@ -5,7 +5,7 @@ content-type: application/json
 
 {
     "name": "fdflkffl",
-    "email": "una3@elxample.com",
+    "email": "popo@elxample.com",
     "password": "pasadfdfdfsdkf"
 }
 
@@ -23,7 +23,7 @@ content-type: application/json
 
 @accessToken = {{login.response.body.token}}
 
-DELETE {{endpoint}}/cars/6b021c6d1dda51cd7fe0a990 HTTP/1.1
+DELETE {{endpoint}}/arts/6b021c6d1dda51cd7fe0a990 HTTP/1.1
 content-type: application/json
 Authorization: Bearer {{accessToken}}
  
